@@ -1,0 +1,6 @@
+aws_region          = "us-east-1"
+frontend_bucket_name = "finance-copilot-frontend-example"
+db_subnet_ids       = ["subnet-abc123", "subnet-def456"]
+db_security_group_id = "sg-123456"
+db_username         = "finance"
+db_password         = "replace-me"

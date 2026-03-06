@@ -1,0 +1,21 @@
+date,amount,merchant,description,category,currency,direction
+2025-11-03,95.40,WholeMart,Weekly groceries,Groceries,USD,debit
+2025-11-05,14.75,Star Coffee,Latte,Dining,USD,debit
+2025-11-10,65.20,FuelHub,Gas refill,Transport,USD,debit
+2025-11-12,1200.00,Landlord Inc,Rent,Housing,USD,debit
+2025-11-15,13.99,StreamFlix,Monthly plan,Subscriptions,USD,debit
+2025-12-03,102.80,WholeMart,Weekly groceries,Groceries,USD,debit
+2025-12-06,15.10,Star Coffee,Latte,Dining,USD,debit
+2025-12-10,70.05,FuelHub,Gas refill,Transport,USD,debit
+2025-12-12,1200.00,Landlord Inc,Rent,Housing,USD,debit
+2025-12-15,13.99,StreamFlix,Monthly plan,Subscriptions,USD,debit
+2026-01-02,110.25,WholeMart,Groceries and household,Groceries,USD,debit
+2026-01-07,18.40,Star Coffee,Breakfast,Dining,USD,debit
+2026-01-09,72.10,FuelHub,Gas refill,Transport,USD,debit
+2026-01-12,1200.00,Landlord Inc,Rent,Housing,USD,debit
+2026-01-15,13.99,StreamFlix,Monthly plan,Subscriptions,USD,debit
+2026-02-03,98.60,WholeMart,Weekly groceries,Groceries,USD,debit
+2026-02-06,19.00,Star Coffee,Latte,Dining,USD,debit
+2026-02-10,68.70,FuelHub,Gas refill,Transport,USD,debit
+2026-02-12,1200.00,Landlord Inc,Rent,Housing,USD,debit
+2026-02-15,13.99,StreamFlix,Monthly plan,Subscriptions,USD,debit

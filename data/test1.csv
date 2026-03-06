@@ -1,0 +1,7 @@
+Date,Vendor,Category,Amount,Currency,PaymentMethod,ReceiptID
+2026-01-03,Delta Airlines,Travel,483.22,USD,Corporate Card,R-1001
+2026-01-05,Office Depot,Office Supplies,79.14,USD,Corporate Card,R-1002
+2026-01-06,Starbucks,Meals,18.9,USD,Cash,R-1003
+2026-01-08,Hilton Austin,Lodging,642.0,USD,Corporate Card,R-1004
+2026-01-10,Uber,Transport,34.56,USD,Personal Card,R-1005
+2026-01-11,Amazon Business,Equipment,219.99,USD,ACH,R-1006

@@ -1,0 +1,23 @@
+[
+  {
+    "user_id": 1,
+    "query": "How much did I spend on dining last month?",
+    "gold_filters": {
+      "category": "Dining"
+    }
+  },
+  {
+    "user_id": 1,
+    "query": "Show my recurring subscriptions",
+    "gold_filters": {
+      "merchant": "StreamFlix"
+    }
+  },
+  {
+    "user_id": 1,
+    "query": "Compare fuel spending month over month",
+    "gold_filters": {
+      "merchant": "FuelHub"
+    }
+  }
+]

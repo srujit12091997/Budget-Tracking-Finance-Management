@@ -1,0 +1,6 @@
+expense_date,vendor,amount_text,currency,team,notes
+2026-02-15,Whole Foods,$124.88,USD,HR,office pantry
+2026-02-16,Metro Taxi,$39.00,USD,Sales,airport pickup
+2026-02-16,Hotel Europa,"$1,204.00",USD,Leadership,"2 rooms, 2 nights"
+2026-02-17,Cafe Uno,$18.45,USD,Engineering,
+2026-02-18,Printer Pros,$275.50,USD,Admin,new label printer

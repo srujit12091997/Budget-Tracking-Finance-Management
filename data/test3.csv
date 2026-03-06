@@ -1,0 +1,6 @@
+posted_on,merchant_name,memo,amount_usd,project_code,status
+2026/01/20,"Airport Taxi, Inc.",late-night ride from airport,58.75,PJT-81,approved
+2026/01/21,City Hotel,2 nights - conference,402.0,PJT-81,approved
+2026/01/22,Bistro 41,team dinner (5 people),173.2,PJT-95,submitted
+2026/01/22,Bookstore,"reference books: ""Data Models""",67.43,PJT-95,approved
+2026/01/24,Fuel Station #88,rental car fuel,,PJT-95,pending

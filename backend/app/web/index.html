@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finance Copilot</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>Finance Copilot</h1>
+        <p class="subtle">Unified demo app for ingestion, analytics, chat, and evidence tracing.</p>
+      </div>
+      <div class="topbar-controls">
+        <label>User ID
+          <input id="userIdInput" type="number" min="1" placeholder="auto on upload">
+        </label>
+        <button id="refreshAllBtn" class="btn secondary">Refresh</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel chat-panel">
+        <div class="panel-header">
+          <h2>Copilot Chat</h2>
+          <button id="newSessionBtn" class="btn secondary">New Session</button>
+        </div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <form id="chatForm" class="chat-form">
+          <textarea id="chatInput" placeholder="Ask about spend, trends, or a specific transaction..." rows="3"></textarea>
+          <button type="submit" class="btn">Send</button>
+        </form>
+      </section>
+
+      <section class="panel center-panel">
+        <div class="panel-header">
+          <h2>Transactions</h2>
+        </div>
+
+        <form id="ingestForm" class="ingest-form">
+          <input id="csvFileInput" type="file" accept=".csv" required>
+          <button type="submit" class="btn">Upload CSV</button>
+          <span id="ingestStatus" class="subtle"></span>
+        </form>
+
+        <form id="filtersForm" class="filters">
+          <label>Start
+            <input id="startDateInput" type="date">
+          </label>
+          <label>End
+            <input id="endDateInput" type="date">
+          </label>
+          <label>Merchant
+            <input id="merchantInput" type="text" placeholder="name contains">
+          </label>
+          <label>Category
+            <input id="categoryInput" type="text" placeholder="name contains">
+          </label>
+          <label>Min $
+            <input id="minAmountInput" type="number" min="0" step="0.01">
+          </label>
+          <label>Max $
+            <input id="maxAmountInput" type="number" min="0" step="0.01">
+          </label>
+          <button type="submit" class="btn secondary">Apply</button>
+        </form>
+
+        <div id="transactionsMeta" class="subtle"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Merchant</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Direction</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody id="transactionsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel side-panel">
+        <div class="panel-header">
+          <h2>Analytics</h2>
+        </div>
+        <div id="analyticsSummary" class="stack"></div>
+
+        <div class="panel-header">
+          <h2>Evidence</h2>
+        </div>
+        <div id="evidencePanel" class="stack"></div>
+      </section>
+    </main>
+
+    <aside id="drawer" class="drawer hidden">
+      <div class="drawer-head">
+        <h3>Transaction Detail</h3>
+        <button id="closeDrawerBtn" class="btn secondary">Close</button>
+      </div>
+      <div id="drawerContent" class="drawer-content"></div>
+      <button id="explainTxBtn" class="btn">Explain This Transaction</button>
+    </aside>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Txn ID,Transaction Date,Description,Department,Pre-Tax,Tax,Total,Reimbursable,Employee
+TX-2001,01/12/2026,Client lunch,Sales,86.4,7.13,93.53,Yes,Anita P
+TX-2002,01/14/2026,Parking fee,Operations,24.0,0.0,24.0,No,Brian K
+TX-2003,01/15/2026,Software subscription,Engineering,129.0,10.64,139.64,Yes,Carlos M
+TX-2004,01/16/2026,Refund - duplicate taxi,Operations,-32.5,0.0,-32.5,No,Brian K
+TX-2005,01/18/2026,Printer toner,Admin,56.0,4.62,60.62,Yes,Dana L
