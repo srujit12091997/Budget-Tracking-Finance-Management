@@ -11,7 +11,9 @@ import LoadingSkeleton from "../components/ui/LoadingSkeleton";
 import PageHeader from "../components/ui/PageHeader";
 import Select from "../components/ui/Select";
 import StatCard from "../components/ui/StatCard";
+import { useToast } from "../components/ui/ToastProvider";
 import { formatCompactDate, formatCurrency, formatMonthLabel, formatPercent, toNumber } from "../lib/format";
+import { useChartTheme } from "../lib/theme";
 
 const VISUALIZATION_OPTIONS = [
   { key: "category", label: "Category Spending (Pie)" },
@@ -50,14 +52,36 @@ export default function DashboardPage({
   onStartDateChange,
   onEndDateChange,
   refreshSignal,
+  onRefresh,
   onViewTransactions,
   onSelectTransaction,
 }) {
+  const { pushToast } = useToast();
+  const chartTheme = useChartTheme();
   const [overview, setOverview] = useState(null);
   const [largestTransactions, setLargestTransactions] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [vizMode, setVizMode] = useState("category");
+  const [seeding, setSeeding] = useState(false);
+
+  async function handleLoadSample() {
+    if (seeding) return;
+    setSeeding(true);
+    try {
+      const result = await api.loadSampleData();
+      pushToast({
+        title: "Sample data loaded",
+        message: `${result.rows_inserted} demo transactions added.`,
+        variant: "success",
+      });
+      onRefresh?.();
+    } catch (err) {
+      pushToast({ title: "Could not load sample data", message: err.message, variant: "danger" });
+    } finally {
+      setSeeding(false);
+    }
+  }
 
   useEffect(() => {
     let mounted = true;
@@ -102,6 +126,10 @@ export default function DashboardPage({
   const incomeExpenseData = useMemo(() => buildIncomeExpenseData(overview), [overview]);
   const monthlyDebitBars = useMemo(() => buildMonthlyDebitBars(overview), [overview]);
 
+  const hasData =
+    toNumber(overview?.totals?.transaction_count, 0) > 0 ||
+    (overview?.category_breakdown || []).length > 0;
+
   return (
     <div className="page-stack">
       <PageHeader
@@ -118,6 +146,9 @@ export default function DashboardPage({
                 </option>
               ))}
             </Select>
+            <Button variant="secondary" size="sm" onClick={handleLoadSample} loading={seeding}>
+              {seeding ? "Loading..." : "Load Sample Data"}
+            </Button>
           </div>
         }
       />
@@ -125,30 +156,30 @@ export default function DashboardPage({
       <div className="stats-grid">
         <StatCard
           label="Opening Balance"
-          value={
-            overview?.totals?.opening_balance == null
-              ? "N/A"
-              : formatCurrency(overview?.totals?.opening_balance)
-          }
+          {...(overview?.totals?.opening_balance == null
+            ? { value: "N/A" }
+            : { amount: toNumber(overview?.totals?.opening_balance, 0), format: formatCurrency })}
           meta={`Window starts ${overview?.period?.start_date || startDate}`}
         />
         <StatCard
           label="Total Credits"
-          value={formatCurrency(overview?.totals?.total_credits || 0)}
+          amount={toNumber(overview?.totals?.total_credits, 0)}
+          format={formatCurrency}
           meta="Money in"
           tone="success"
         />
         <StatCard
           label="Total Debits"
-          value={formatCurrency(overview?.totals?.total_debits || 0)}
+          amount={toNumber(overview?.totals?.total_debits, 0)}
+          format={formatCurrency}
           meta="Money out"
           tone="danger"
         />
         <StatCard
           label="Ending Balance"
-          value={
-            overview?.totals?.ending_balance == null ? "N/A" : formatCurrency(overview?.totals?.ending_balance)
-          }
+          {...(overview?.totals?.ending_balance == null
+            ? { value: "N/A" }
+            : { amount: toNumber(overview?.totals?.ending_balance, 0), format: formatCurrency })}
           meta={`Transactions: ${overview?.totals?.transaction_count || 0}`}
           tone="accent"
         />
@@ -157,7 +188,28 @@ export default function DashboardPage({
       {loading ? <Card><LoadingSkeleton rows={7} /></Card> : null}
       {error ? <Card className="status-card error">{error}</Card> : null}
 
-      {!loading && !error ? (
+      {!loading && !error && !hasData ? (
+        <Card className="demo-hero">
+          <div className="demo-hero-content">
+            <span className="demo-hero-badge">New here?</span>
+            <h3>Your dashboard is ready — it just needs data.</h3>
+            <p>
+              Load a realistic demo dataset to explore charts, category breakdowns, balances, and
+              SmartLedger instantly. No file required — you can clear it anytime by switching users.
+            </p>
+            <div className="demo-hero-actions">
+              <Button onClick={handleLoadSample} loading={seeding}>
+                {seeding ? "Loading sample data..." : "Load Sample Data"}
+              </Button>
+              <Button variant="secondary" onClick={onViewTransactions}>
+                Or upload your own
+              </Button>
+            </div>
+          </div>
+        </Card>
+      ) : null}
+
+      {!loading && !error && hasData ? (
         <>
           {vizMode === "category" ? (
             <PieChartCard
@@ -189,8 +241,8 @@ export default function DashboardPage({
               items={incomeExpenseData}
               xKey="x"
               lines={[
-                { key: "credits", name: "Credits", color: "#0284c7" },
-                { key: "debits", name: "Debits", color: "#dc2626" },
+                { key: "credits", name: "Credits", color: chartTheme.credit },
+                { key: "debits", name: "Debits", color: chartTheme.debit },
               ]}
             />
           ) : null}
@@ -202,8 +254,8 @@ export default function DashboardPage({
               items={trendData}
               xKey="x"
               lines={[
-                { key: "debit", name: "Debits", color: "#dc2626" },
-                { key: "credit", name: "Credits", color: "#0284c7" },
+                { key: "debit", name: "Debits", color: chartTheme.debit },
+                { key: "credit", name: "Credits", color: chartTheme.credit },
               ]}
             />
           ) : null}

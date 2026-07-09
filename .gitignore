@@ -4,6 +4,12 @@ __pycache__/
 *.sqlite3
 *.db
 
+# Virtual environments
+.venv/
+.venv_local/
+venv/
+ENV/
+
 # Node
 node_modules/
 dist/

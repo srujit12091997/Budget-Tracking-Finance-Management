@@ -1,8 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from app.db import models
 from app.db.schemas import RetrievalDebugIn, RetrievalDebugItem, RetrievalDebugOut
 from app.db.session import get_db
+from app.services.auth import get_current_user
 from app.services.retrieval import search_embeddings
 
 
@@ -10,7 +12,11 @@ router = APIRouter(prefix="/retrieval")
 
 
 @router.post("/debug", response_model=RetrievalDebugOut)
-def retrieval_debug(payload: RetrievalDebugIn, db: Session = Depends(get_db)) -> RetrievalDebugOut:
+def retrieval_debug(
+    payload: RetrievalDebugIn,
+    current_user: models.User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> RetrievalDebugOut:
     if payload.rerank_k > payload.top_k:
         raise HTTPException(status_code=400, detail="rerank_k cannot be greater than top_k")
 
@@ -22,7 +28,7 @@ def retrieval_debug(payload: RetrievalDebugIn, db: Session = Depends(get_db)) ->
     }
     rows = search_embeddings(
         db,
-        user_id=payload.user_id,
+        user_id=current_user.id,
         query=payload.query,
         top_k=payload.top_k,
         rerank_k=payload.rerank_k,

@@ -1,5 +1,6 @@
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { formatCurrency } from "../../lib/format";
+import { useChartTheme } from "../../lib/theme";
 import ChartCard from "../ui/ChartCard";
 import EmptyState from "../ui/EmptyState";
 
@@ -32,6 +33,7 @@ export default function LineChartCard({
   xKey = "x",
   lines = [{ key: "y", name: "Value", color: "#0f766e" }],
 }) {
+  const chart = useChartTheme();
   return (
     <ChartCard title={title} subtitle={subtitle}>
       {!items.length ? (
@@ -40,10 +42,10 @@ export default function LineChartCard({
         <div className="chart-height-md">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={items} margin={{ top: 8, right: 16, left: 4, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-              <XAxis dataKey={xKey} stroke="#64748b" tickLine={false} axisLine={false} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={chart.grid} />
+              <XAxis dataKey={xKey} stroke={chart.axis} tickLine={false} axisLine={false} />
               <YAxis
-                stroke="#64748b"
+                stroke={chart.axis}
                 tickLine={false}
                 axisLine={false}
                 tickFormatter={formatCurrencyAxis}
@@ -60,6 +62,7 @@ export default function LineChartCard({
                   strokeWidth={2.4}
                   dot={false}
                   activeDot={{ r: 4 }}
+                  isAnimationActive={chart.animate}
                 />
               ))}
             </LineChart>

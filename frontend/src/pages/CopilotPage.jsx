@@ -141,7 +141,7 @@ export default function CopilotPage({ userId, startDate, endDate, activeTransact
   return (
     <div className="page-stack">
       <PageHeader
-        title="AI Copilot"
+        title="SmartLedger"
         subtitle="Ask natural-language questions and review evidence-backed transaction reasoning."
         actions={
           <Badge tone={activeTransaction ? "info" : "neutral"}>
@@ -185,7 +185,7 @@ export default function CopilotPage({ userId, startDate, endDate, activeTransact
                   }}
                 >
                   <div className="chat-message-header">
-                    <p className="chat-role">{message.role === "user" ? "You" : "Copilot"}</p>
+                    <p className="chat-role">{message.role === "user" ? "You" : "SmartLedger"}</p>
                     {message.role === "assistant" ? (
                       <div className="chat-message-actions">
                         <button
@@ -230,7 +230,7 @@ export default function CopilotPage({ userId, startDate, endDate, activeTransact
               placeholder="How much did I spend on food last month?"
             />
             <Button onClick={sendMessage} loading={busy}>
-              {busy ? "Analyzing..." : "Ask Copilot"}
+              {busy ? "Analyzing..." : "Ask SmartLedger"}
             </Button>
           </div>
           {error ? <p className="error-text">{error}</p> : null}

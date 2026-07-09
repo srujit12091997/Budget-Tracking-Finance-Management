@@ -1,4 +1,5 @@
 import { classNames } from "../../lib/format";
+import { NAV_ICONS } from "../ui/icons";
 
 export default function Sidebar({ items, activeKey, onChange, collapsed = false }) {
   return (
@@ -12,19 +13,22 @@ export default function Sidebar({ items, activeKey, onChange, collapsed = false 
       </div>
 
       <nav className="sidebar-nav" aria-label="Primary">
-        {items.map((item) => (
-          <button
-            type="button"
-            key={item.key}
-            className={classNames("sidebar-link", activeKey === item.key && "is-active")}
-            onClick={() => onChange(item.key)}
-          >
-            <span className="sidebar-link-icon" aria-hidden="true">
-              {item.icon}
-            </span>
-            <span>{item.label}</span>
-          </button>
-        ))}
+        {items.map((item) => {
+          const Icon = NAV_ICONS[item.key];
+          return (
+            <button
+              type="button"
+              key={item.key}
+              className={classNames("sidebar-link", activeKey === item.key && "is-active")}
+              onClick={() => onChange(item.key)}
+            >
+              <span className="sidebar-link-icon" aria-hidden="true">
+                {Icon ? <Icon size={18} /> : item.icon}
+              </span>
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
       </nav>
     </aside>
   );

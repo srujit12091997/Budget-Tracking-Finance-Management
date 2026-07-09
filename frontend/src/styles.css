@@ -1,5 +1,5 @@
 :root {
-  --bg: #f5f7fb;
+  --bg: #eceef2;
   --bg-accent: #eef4ff;
   --surface: #ffffff;
   --surface-muted: #f8fafc;
@@ -32,9 +32,9 @@ body,
 
 body {
   background:
-    radial-gradient(circle at top right, rgba(15, 76, 129, 0.11), transparent 42%),
-    radial-gradient(circle at 10% 5%, rgba(14, 116, 144, 0.09), transparent 32%),
+    radial-gradient(140% 70% at 50% -20%, #ffffff 0%, transparent 60%),
     var(--bg);
+  background-attachment: fixed;
   color: var(--text);
   font-family: "Space Grotesk", "Manrope", "IBM Plex Sans", sans-serif;
 }
@@ -106,7 +106,7 @@ p {
   border: 1px solid transparent;
   border-radius: 12px;
   background: transparent;
-  color: #1e293b;
+  color: var(--text);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -118,7 +118,7 @@ p {
 
 .sidebar-link:hover {
   border-color: var(--border);
-  background: #ffffff;
+  background: var(--surface);
   transform: translateY(-1px);
 }
 
@@ -306,8 +306,8 @@ textarea:focus {
 
 .ui-button-secondary {
   border-color: var(--border);
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--surface);
+  color: var(--text);
 }
 
 .ui-button-ghost {
@@ -467,7 +467,7 @@ textarea:focus {
 .chart-tooltip {
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--surface);
   box-shadow: var(--shadow);
   padding: 8px 10px;
   display: grid;
@@ -692,7 +692,7 @@ textarea:focus {
 .drawer {
   width: min(560px, 94vw);
   height: 100vh;
-  background: #ffffff;
+  background: var(--surface);
   border-left: 1px solid var(--border);
   box-shadow: -8px 0 20px rgba(15, 23, 42, 0.1);
   display: grid;
@@ -755,7 +755,7 @@ textarea:focus {
 
 .toast {
   border: 1px solid var(--border);
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 12px;
   box-shadow: var(--shadow);
   display: flex;
@@ -976,7 +976,7 @@ textarea:focus {
 .metric-inline {
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: #ffffff;
+  background: var(--surface);
   padding: 8px 10px;
   display: grid;
   gap: 3px;
@@ -1172,5 +1172,160 @@ textarea:focus {
   .topbar-controls {
     display: grid;
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .page-title {
+    font-size: 1.4rem;
+  }
+
+  .demo-hero-content h3 {
+    font-size: 1.18rem;
+  }
+
+  .demo-hero-actions {
+    display: grid;
+  }
+
+  .header-filter-group {
+    width: 100%;
+  }
+
+  .topbar-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Dark theme
+   --------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --bg-accent: #0f172a;
+  --surface: #141d30;
+  --surface-muted: #0f1827;
+  --border: #26344b;
+  --text: #e6edf6;
+  --text-muted: #94a3b8;
+  --primary: #4f93dd;
+  --primary-soft: #1c3550;
+  --success: #2dd4bf;
+  --success-soft: #123b38;
+  --warning: #fbbf24;
+  --warning-soft: #3d2f07;
+  --danger: #f87171;
+  --danger-soft: #44181a;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] body {
+  background:
+    radial-gradient(140% 70% at 50% -20%, #18233b 0%, transparent 58%),
+    var(--bg);
+}
+
+[data-theme="dark"] .app-shell-sidebar {
+  background: linear-gradient(180deg, #0f1a2e 0%, #0c1424 70%, #0b1220 100%);
+}
+
+[data-theme="dark"] .topbar {
+  background: rgba(13, 20, 34, 0.78);
+}
+
+[data-theme="dark"] .sidebar-link-icon {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .upload-dropzone {
+  background: var(--surface-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Icon buttons (theme toggle, menu)
+   --------------------------------------------------------------------------- */
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  padding: 9px;
+  line-height: 0;
+}
+
+.theme-toggle {
+  align-self: end;
+}
+
+.theme-toggle svg,
+.icon-button svg {
+  display: block;
+}
+
+/* ---------------------------------------------------------------------------
+   Demo / sample-data hero (empty dashboard state)
+   --------------------------------------------------------------------------- */
+.demo-hero {
+  background:
+    radial-gradient(circle at 100% 0%, var(--primary-soft), transparent 55%),
+    var(--surface);
+  border: 1px solid var(--border);
+}
+
+.demo-hero-content {
+  display: grid;
+  gap: 12px;
+  max-width: 620px;
+  padding: 12px 6px;
+}
+
+.demo-hero-badge {
+  justify-self: start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.demo-hero-content h3 {
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.demo-hero-content p {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.demo-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ---------------------------------------------------------------------------
+   Animated stat values
+   --------------------------------------------------------------------------- */
+.stat-value {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stat-card {
+    animation: stat-rise 360ms ease both;
+  }
+}
+
+@keyframes stat-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

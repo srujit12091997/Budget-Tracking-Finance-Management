@@ -1,21 +1,60 @@
-date,amount,merchant,description,category,currency,direction
-2025-11-03,95.40,WholeMart,Weekly groceries,Groceries,USD,debit
-2025-11-05,14.75,Star Coffee,Latte,Dining,USD,debit
-2025-11-10,65.20,FuelHub,Gas refill,Transport,USD,debit
-2025-11-12,1200.00,Landlord Inc,Rent,Housing,USD,debit
-2025-11-15,13.99,StreamFlix,Monthly plan,Subscriptions,USD,debit
-2025-12-03,102.80,WholeMart,Weekly groceries,Groceries,USD,debit
-2025-12-06,15.10,Star Coffee,Latte,Dining,USD,debit
-2025-12-10,70.05,FuelHub,Gas refill,Transport,USD,debit
-2025-12-12,1200.00,Landlord Inc,Rent,Housing,USD,debit
-2025-12-15,13.99,StreamFlix,Monthly plan,Subscriptions,USD,debit
-2026-01-02,110.25,WholeMart,Groceries and household,Groceries,USD,debit
-2026-01-07,18.40,Star Coffee,Breakfast,Dining,USD,debit
-2026-01-09,72.10,FuelHub,Gas refill,Transport,USD,debit
-2026-01-12,1200.00,Landlord Inc,Rent,Housing,USD,debit
-2026-01-15,13.99,StreamFlix,Monthly plan,Subscriptions,USD,debit
-2026-02-03,98.60,WholeMart,Weekly groceries,Groceries,USD,debit
-2026-02-06,19.00,Star Coffee,Latte,Dining,USD,debit
-2026-02-10,68.70,FuelHub,Gas refill,Transport,USD,debit
-2026-02-12,1200.00,Landlord Inc,Rent,Housing,USD,debit
-2026-02-15,13.99,StreamFlix,Monthly plan,Subscriptions,USD,debit
+date,amount,merchant,description,category,currency,direction,balance
+2025-09-01,3400.00,Acme Payroll,Monthly salary,Income,USD,credit,7600.00
+2025-09-03,1450.00,Landlord Inc,Monthly rent,Housing,USD,debit,6150.00
+2025-09-05,97.71,WholeMart,Weekly groceries,Groceries,USD,debit,6052.29
+2025-09-08,45.28,City Power,Electric & water,Utilities,USD,debit,6007.01
+2025-09-10,21.11,Star Coffee,Coffee runs,Dining,USD,debit,5985.90
+2025-09-12,56.96,FuelHub,Gas refill,Transport,USD,debit,5928.94
+2025-09-15,119.11,WholeMart,Groceries & household,Groceries,USD,debit,5809.83
+2025-09-18,13.99,StreamFlix,Subscription,Subscriptions,USD,debit,5795.84
+2025-09-22,51.94,Bistro Nine,Dinner out,Dining,USD,debit,5743.90
+2025-10-01,3400.00,Acme Payroll,Monthly salary,Income,USD,credit,9143.90
+2025-10-03,1450.00,Landlord Inc,Monthly rent,Housing,USD,debit,7693.90
+2025-10-05,89.74,WholeMart,Weekly groceries,Groceries,USD,debit,7604.16
+2025-10-08,57.76,City Power,Electric & water,Utilities,USD,debit,7546.40
+2025-10-10,12.52,Star Coffee,Coffee runs,Dining,USD,debit,7533.88
+2025-10-12,66.71,FuelHub,Gas refill,Transport,USD,debit,7467.17
+2025-10-15,98.14,WholeMart,Groceries & household,Groceries,USD,debit,7369.03
+2025-10-18,13.99,StreamFlix,Subscription,Subscriptions,USD,debit,7355.04
+2025-10-20,240.00,AirGlobal,Weekend flight,Travel,USD,debit,13172.53
+2025-10-22,35.44,Bistro Nine,Dinner out,Dining,USD,debit,7319.60
+2025-11-01,3400.00,Acme Payroll,Monthly salary,Income,USD,credit,10719.60
+2025-11-03,1450.00,Landlord Inc,Monthly rent,Housing,USD,debit,9269.60
+2025-11-05,100.74,WholeMart,Weekly groceries,Groceries,USD,debit,9168.86
+2025-11-08,68.94,City Power,Electric & water,Utilities,USD,debit,9099.92
+2025-11-10,13.73,Star Coffee,Coffee runs,Dining,USD,debit,9086.19
+2025-11-12,61.03,FuelHub,Gas refill,Transport,USD,debit,9025.16
+2025-11-15,123.23,WholeMart,Groceries & household,Groceries,USD,debit,8901.93
+2025-11-18,13.99,StreamFlix,Subscription,Subscriptions,USD,debit,8887.94
+2025-11-22,86.86,Bistro Nine,Dinner out,Dining,USD,debit,8801.08
+2025-12-01,3400.00,Acme Payroll,Monthly salary,Income,USD,credit,12201.08
+2025-12-03,1450.00,Landlord Inc,Monthly rent,Housing,USD,debit,10751.08
+2025-12-05,105.31,WholeMart,Weekly groceries,Groceries,USD,debit,10645.77
+2025-12-08,53.88,City Power,Electric & water,Utilities,USD,debit,10591.89
+2025-12-10,25.67,Star Coffee,Coffee runs,Dining,USD,debit,10566.22
+2025-12-12,56.26,FuelHub,Gas refill,Transport,USD,debit,10509.96
+2025-12-15,133.63,WholeMart,Groceries & household,Groceries,USD,debit,10376.33
+2025-12-18,13.99,StreamFlix,Subscription,Subscriptions,USD,debit,10362.34
+2025-12-19,320.00,GiftBarn,Holiday gifts,Shopping,USD,debit,12852.53
+2025-12-22,47.38,Bistro Nine,Dinner out,Dining,USD,debit,10314.96
+2026-01-01,3400.00,Acme Payroll,Monthly salary,Income,USD,credit,13714.96
+2026-01-03,1450.00,Landlord Inc,Monthly rent,Housing,USD,debit,12264.96
+2026-01-05,92.33,WholeMart,Weekly groceries,Groceries,USD,debit,12172.63
+2026-01-08,44.12,City Power,Electric & water,Utilities,USD,debit,12128.51
+2026-01-09,129.90,Apex Electronics,Headphones,Shopping,USD,debit,12722.63
+2026-01-10,16.32,Star Coffee,Coffee runs,Dining,USD,debit,12112.19
+2026-01-12,77.04,FuelHub,Gas refill,Transport,USD,debit,12035.15
+2026-01-14,129.90,Apex Electronics,Refund headphones,Shopping,USD,credit,12852.53
+2026-01-15,103.13,WholeMart,Groceries & household,Groceries,USD,debit,11932.02
+2026-01-18,13.99,StreamFlix,Subscription,Subscriptions,USD,debit,11918.03
+2026-01-22,64.90,Bistro Nine,Dinner out,Dining,USD,debit,11853.13
+2026-02-01,3400.00,Acme Payroll,Monthly salary,Income,USD,credit,15253.13
+2026-02-03,1450.00,Landlord Inc,Monthly rent,Housing,USD,debit,13803.13
+2026-02-05,107.17,WholeMart,Weekly groceries,Groceries,USD,debit,13695.96
+2026-02-08,53.03,City Power,Electric & water,Utilities,USD,debit,13642.93
+2026-02-10,19.67,Star Coffee,Coffee runs,Dining,USD,debit,13623.26
+2026-02-12,56.70,FuelHub,Gas refill,Transport,USD,debit,13566.56
+2026-02-15,97.68,WholeMart,Groceries & household,Groceries,USD,debit,13468.88
+2026-02-18,13.99,StreamFlix,Subscription,Subscriptions,USD,debit,13454.89
+2026-02-21,480.00,BlueCross,Insurance premium,Healthcare,USD,debit,12372.53
+2026-02-22,42.36,Bistro Nine,Dinner out,Dining,USD,debit,13412.53

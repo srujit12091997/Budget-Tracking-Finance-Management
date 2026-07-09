@@ -1,3 +1,4 @@
+import re
 from datetime import date
 from typing import Any
 
@@ -12,6 +13,44 @@ from app.services.insights import (
     get_top_expense_month,
 )
 from app.services.retrieval import search_embeddings
+
+
+# --- PII redaction (Tier 1 data shield) -------------------------------------
+# Masks sensitive identifiers embedded in free-text statement fields before any
+# data is handed to an external LLM. Monetary amounts and ISO dates are left
+# intact so analytics answers stay accurate.
+
+_IBAN_RE = re.compile(r"\b([A-Z]{2})\d{2}[A-Z0-9]{10,30}\b")
+_CARD_RE = re.compile(r"\b\d(?:[ -]?\d){12,18}\b")        # 13-19 digit card / PAN, incl. spaced/hyphenated
+_HANDLE_RE = re.compile(r"\b[\w.+-]+@[\w.+-]+\b")          # emails and UPI ids (user@provider)
+_LONG_DIGITS_RE = re.compile(r"\b\d{7,}\b")               # account / reference numbers (7+ digits)
+
+
+def _mask_digits(match: re.Match) -> str:
+    digits = re.sub(r"\D", "", match.group(0))
+    if len(digits) <= 4:
+        return match.group(0)
+    return "****" + digits[-4:]
+
+
+def _mask_iban(match: re.Match) -> str:
+    return f"{match.group(1)}**{match.group(0)[-4:]}"
+
+
+def _mask_handle(match: re.Match) -> str:
+    local, _, domain = match.group(0).partition("@")
+    return f"{local[:1] or '*'}***@{domain}"
+
+
+def redact_pii(text: str | None) -> str | None:
+    """Mask account/card numbers, IBANs, emails and UPI ids in free text."""
+    if not text:
+        return text
+    text = _IBAN_RE.sub(_mask_iban, text)
+    text = _CARD_RE.sub(_mask_digits, text)
+    text = _HANDLE_RE.sub(_mask_handle, text)
+    text = _LONG_DIGITS_RE.sub(_mask_digits, text)
+    return text
 
 
 def _safe_date(value: str | None) -> str | None:
@@ -113,9 +152,9 @@ def tool_get_transactions(
             "date": str(tx.txn_date),
             "amount": float(tx.amount or 0),
             "direction": tx.direction,
-            "merchant": tx.merchant,
+            "merchant": redact_pii(tx.merchant),
             "category": category_name,
-            "description": tx.description_raw,
+            "description": redact_pii(tx.description_norm or tx.description_raw),
         }
         for tx, category_name in rows
     ]
@@ -150,7 +189,7 @@ def tool_semantic_search(
             "source_type": row.source_type,
             "source_id": row.source_id,
             "score": round(float(row.score), 6),
-            "chunk_text": row.chunk_text,
+            "chunk_text": redact_pii(row.chunk_text),
             "transaction_ids": row.transaction_ids,
         }
         for row in rows
