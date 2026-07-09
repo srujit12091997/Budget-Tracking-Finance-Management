@@ -152,8 +152,25 @@ class CopilotEvidenceItem(BaseModel):
     description: str
 
 
-class CopilotMessageIn(BaseModel):
+class TokenRequestIn(BaseModel):
+    email: str
+    full_name: str | None = None
+
+
+class TokenOut(BaseModel):
+    token: str
+    token_type: str = "bearer"
     user_id: int
+    email: str
+
+
+class MeOut(BaseModel):
+    user_id: int
+    email: str
+    full_name: str | None = None
+
+
+class CopilotMessageIn(BaseModel):
     message: str
     start_date: str | None = None
     end_date: str | None = None
@@ -173,7 +190,6 @@ class CopilotAnswerOut(BaseModel):
 
 
 class ChatSessionCreateIn(BaseModel):
-    user_id: int
     title: str | None = None
 
 
@@ -197,7 +213,6 @@ class ChatMessagesOut(BaseModel):
 
 
 class FeedbackIn(BaseModel):
-    user_id: int
     session_id: int
     message_id: int
     rating: int
@@ -216,7 +231,6 @@ class HealthOut(BaseModel):
 
 
 class RetrievalDebugIn(BaseModel):
-    user_id: int
     query: str
     top_k: int = 20
     rerank_k: int = 8

@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
+from app.db import models
 from app.db.schemas import (
     BalanceSummaryOut,
     CategoryTotalsOut,
@@ -10,6 +11,7 @@ from app.db.schemas import (
     MonthlyBalanceSeriesOut,
 )
 from app.db.session import get_db
+from app.services.auth import get_current_user
 from app.services.insights import (
     get_category_totals,
     get_daily_trend,
@@ -25,14 +27,14 @@ router = APIRouter(prefix="/insights")
 
 @router.get("/dashboard", response_model=DashboardOverviewOut)
 def dashboard_overview(
-    user_id: int = Query(...),
+    current_user: models.User = Depends(get_current_user),
     start_date: str | None = Query(default=None),
     end_date: str | None = Query(default=None),
     db: Session = Depends(get_db),
 ) -> DashboardOverviewOut:
     payload = get_dashboard_overview(
         db,
-        user_id=user_id,
+        user_id=current_user.id,
         start_date=start_date,
         end_date=end_date,
     )
@@ -41,12 +43,12 @@ def dashboard_overview(
 
 @router.get("/monthly-summary", response_model=BalanceSummaryOut)
 def monthly_summary(
-    user_id: int = Query(...),
+    current_user: models.User = Depends(get_current_user),
     year: int = Query(..., ge=2000, le=2100),
     month: int = Query(..., ge=1, le=12),
     db: Session = Depends(get_db),
 ) -> BalanceSummaryOut:
-    summary = get_monthly_summary(db, user_id=user_id, year=year, month=month)
+    summary = get_monthly_summary(db, user_id=current_user.id, year=year, month=month)
     if not summary:
         raise HTTPException(status_code=404, detail="Monthly summary not found")
     return BalanceSummaryOut(**summary)
@@ -54,14 +56,14 @@ def monthly_summary(
 
 @router.get("/monthly-balance-series", response_model=MonthlyBalanceSeriesOut)
 def monthly_balance_series(
-    user_id: int = Query(...),
+    current_user: models.User = Depends(get_current_user),
     start_date: str | None = Query(default=None),
     end_date: str | None = Query(default=None),
     db: Session = Depends(get_db),
 ) -> MonthlyBalanceSeriesOut:
     items = get_monthly_balance_series(
         db,
-        user_id=user_id,
+        user_id=current_user.id,
         start_date=start_date,
         end_date=end_date,
     )
@@ -70,14 +72,14 @@ def monthly_balance_series(
 
 @router.get("/category-totals", response_model=CategoryTotalsOut)
 def category_totals(
-    user_id: int = Query(...),
+    current_user: models.User = Depends(get_current_user),
     start_date: str | None = Query(default=None),
     end_date: str | None = Query(default=None),
     db: Session = Depends(get_db),
 ) -> CategoryTotalsOut:
     items = get_category_totals(
         db,
-        user_id=user_id,
+        user_id=current_user.id,
         start_date=start_date,
         end_date=end_date,
     )
@@ -86,14 +88,14 @@ def category_totals(
 
 @router.get("/income-vs-expense", response_model=IncomeExpenseOut)
 def income_vs_expense(
-    user_id: int = Query(...),
+    current_user: models.User = Depends(get_current_user),
     start_date: str | None = Query(default=None),
     end_date: str | None = Query(default=None),
     db: Session = Depends(get_db),
 ) -> IncomeExpenseOut:
     items = get_income_vs_expense(
         db,
-        user_id=user_id,
+        user_id=current_user.id,
         start_date=start_date,
         end_date=end_date,
     )
@@ -102,14 +104,14 @@ def income_vs_expense(
 
 @router.get("/daily-trend", response_model=DailyTrendOut)
 def daily_trend(
-    user_id: int = Query(...),
+    current_user: models.User = Depends(get_current_user),
     start_date: str | None = Query(default=None),
     end_date: str | None = Query(default=None),
     db: Session = Depends(get_db),
 ) -> DailyTrendOut:
     items = get_daily_trend(
         db,
-        user_id=user_id,
+        user_id=current_user.id,
         start_date=start_date,
         end_date=end_date,
     )
@@ -118,14 +120,14 @@ def daily_trend(
 
 @router.get("/spend-by-category")
 def spend_by_category_compat(
-    user_id: int = Query(...),
+    current_user: models.User = Depends(get_current_user),
     start_date: str | None = Query(default=None),
     end_date: str | None = Query(default=None),
     db: Session = Depends(get_db),
 ) -> dict:
     items = get_category_totals(
         db,
-        user_id=user_id,
+        user_id=current_user.id,
         start_date=start_date,
         end_date=end_date,
     )

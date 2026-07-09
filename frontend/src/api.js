@@ -1,7 +1,20 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/v1";
+const TOKEN_KEY = "smartledger-token";
+
+export function getStoredToken() {
+  return localStorage.getItem(TOKEN_KEY) || "";
+}
+
+export function setStoredToken(token) {
+  if (token) localStorage.setItem(TOKEN_KEY, token);
+  else localStorage.removeItem(TOKEN_KEY);
+}
 
 async function request(path, options = {}) {
-  const res = await fetch(`${API_BASE}${path}`, options);
+  const headers = { ...(options.headers || {}) };
+  const token = getStoredToken();
+  if (token) headers["Authorization"] = `Bearer ${token}`;
+  const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
     try {
@@ -25,7 +38,8 @@ async function request(path, options = {}) {
 function buildQuery(params = {}) {
   const query = new URLSearchParams();
   Object.entries(params).forEach(([key, value]) => {
-    if (value === undefined || value === null || value === "") return;
+    // Identity is carried by the bearer token, never by a client-supplied user_id.
+    if (key === "user_id" || value === undefined || value === null || value === "") return;
     query.set(key, String(value));
   });
   const text = query.toString();
@@ -34,13 +48,28 @@ function buildQuery(params = {}) {
 
 export const api = {
   health: () => request("/health"),
-  uploadFile: (file, userId) => {
+  authToken: async (email) => {
+    const data = await request("/auth/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    setStoredToken(data.token);
+    return data;
+  },
+  me: () => request("/auth/me"),
+  uploadFile: (file) => {
     const form = new FormData();
     form.append("file", file);
-    form.append("user_id", String(userId));
     return request("/ingest/upload", { method: "POST", body: form });
   },
   uploadJob: (jobId) => request(`/ingest/jobs/${jobId}`),
+  loadSampleData: () =>
+    request("/ingest/sample", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({}),
+    }),
   dashboardOverview: (params) => request(`/insights/dashboard${buildQuery(params)}`),
   monthlySummary: (params) => request(`/insights/monthly-summary${buildQuery(params)}`),
   monthlyBalanceSeries: (params) => request(`/insights/monthly-balance-series${buildQuery(params)}`),
@@ -50,8 +79,8 @@ export const api = {
   listCategories: (params) => request(`/categories${buildQuery(params)}`),
   listTransactions: (params) => request(`/transactions${buildQuery(params)}`),
   getTransaction: (id, params) => request(`/transactions/${id}${buildQuery(params)}`),
-  patchTransaction: (id, userId, payload) =>
-    request(`/transactions/${id}${buildQuery({ user_id: userId })}`, {
+  patchTransaction: (id, payload) =>
+    request(`/transactions/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -66,7 +95,7 @@ export const api = {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   }),
-  getMessages: (sessionId, userId) => request(`/chat/sessions/${sessionId}/messages?user_id=${userId}`),
+  getMessages: (sessionId) => request(`/chat/sessions/${sessionId}/messages`),
   retrievalDebug: (payload) => request("/retrieval/debug", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

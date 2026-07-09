@@ -68,8 +68,27 @@ export default function UploadPage({ userId, onUploaded }) {
   const [progress, setProgress] = useState(0);
   const [dragActive, setDragActive] = useState(false);
 
+  const [seeding, setSeeding] = useState(false);
   const diagnostics = useMemo(() => mapErrorsToRows(job?.errors || []), [job]);
   const accepts = ".csv,.xlsx,.xls,.pdf";
+
+  async function handleLoadSample() {
+    if (seeding || busy) return;
+    setSeeding(true);
+    try {
+      const result = await api.loadSampleData();
+      pushToast({
+        title: "Sample data loaded",
+        message: `${result.rows_inserted} demo transactions added.`,
+        variant: "success",
+      });
+      onUploaded?.();
+    } catch (err) {
+      pushToast({ title: "Could not load sample data", message: err.message, variant: "danger" });
+    } finally {
+      setSeeding(false);
+    }
+  }
 
   async function setSelectedFile(nextFile) {
     setFile(nextFile || null);
@@ -94,7 +113,7 @@ export default function UploadPage({ userId, onUploaded }) {
     setStatus("Uploading file...");
     setJob(null);
     try {
-      const queued = await api.uploadFile(file, userId);
+      const queued = await api.uploadFile(file);
       setJob(queued);
       setProgress(28);
       setStatus(`File accepted. Job ${queued.job_id} queued for parsing.`);
@@ -153,9 +172,14 @@ export default function UploadPage({ userId, onUploaded }) {
         title="Upload"
         subtitle="Drop statements or transaction exports and monitor parsing diagnostics in real time."
         actions={
-          <Button onClick={handleUpload} loading={busy}>
-            {busy ? "Processing..." : "Upload & Parse"}
-          </Button>
+          <div className="header-filter-group">
+            <Button variant="secondary" onClick={handleLoadSample} loading={seeding} disabled={busy}>
+              {seeding ? "Loading..." : "Load Sample Data"}
+            </Button>
+            <Button onClick={handleUpload} loading={busy}>
+              {busy ? "Processing..." : "Upload & Parse"}
+            </Button>
+          </div>
         }
       />
 

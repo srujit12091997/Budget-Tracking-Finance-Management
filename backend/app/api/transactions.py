@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.db import models
 from app.db.schemas import TransactionListOut, TransactionOut, TransactionPatchIn
 from app.db.session import get_db
+from app.services.auth import get_current_user
 from app.services.utils import get_or_create_category
 
 
@@ -15,7 +16,7 @@ router = APIRouter(prefix="/transactions")
 
 @router.get("", response_model=TransactionListOut)
 def list_transactions(
-    user_id: int = Query(...),
+    current_user: models.User = Depends(get_current_user),
     start_date: str | None = Query(default=None),
     end_date: str | None = Query(default=None),
     year: int | None = Query(default=None, ge=2000, le=2100),
@@ -36,9 +37,9 @@ def list_transactions(
     query = (
         select(models.Transaction, models.Category.name)
         .join(models.Category, models.Transaction.category_id == models.Category.id, isouter=True)
-        .where(models.Transaction.user_id == user_id)
+        .where(models.Transaction.user_id == current_user.id)
     )
-    count_query = select(func.count(models.Transaction.id)).where(models.Transaction.user_id == user_id)
+    count_query = select(func.count(models.Transaction.id)).where(models.Transaction.user_id == current_user.id)
 
     if start_date:
         start_dt = date.fromisoformat(start_date)
@@ -121,14 +122,14 @@ def list_transactions(
 @router.get("/{transaction_id}", response_model=TransactionOut)
 def get_transaction_detail(
     transaction_id: int,
-    user_id: int = Query(...),
+    current_user: models.User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> TransactionOut:
     row = db.execute(
         select(models.Transaction, models.Category.name)
         .join(models.Category, models.Transaction.category_id == models.Category.id, isouter=True)
         .where(models.Transaction.id == transaction_id)
-        .where(models.Transaction.user_id == user_id)
+        .where(models.Transaction.user_id == current_user.id)
     ).first()
     if not row:
         raise HTTPException(status_code=404, detail="Transaction not found")
@@ -158,11 +159,11 @@ def get_transaction_detail(
 def update_transaction(
     transaction_id: int,
     payload: TransactionPatchIn,
-    user_id: int = Query(...),
+    current_user: models.User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> dict:
     tx = db.get(models.Transaction, transaction_id)
-    if not tx or tx.user_id != user_id:
+    if not tx or tx.user_id != current_user.id:
         raise HTTPException(status_code=404, detail="Transaction not found")
 
     updated: list[str] = []
@@ -173,7 +174,7 @@ def update_transaction(
         tx.category_id = category.id
         updated.append("category_id")
     elif payload.category_name:
-        category = get_or_create_category(db, payload.category_name, user_id=user_id)
+        category = get_or_create_category(db, payload.category_name, user_id=current_user.id)
         tx.category_id = category.id
         updated.append("category_name")
 

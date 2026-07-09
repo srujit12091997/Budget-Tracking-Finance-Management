@@ -1,9 +1,8 @@
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { formatCurrency, toNumber } from "../../lib/format";
+import { useChartTheme } from "../../lib/theme";
 import ChartCard from "../ui/ChartCard";
 import EmptyState from "../ui/EmptyState";
-
-const PIE_COLORS = ["#0c4a6e", "#0369a1", "#0284c7", "#38bdf8", "#0f766e", "#14b8a6", "#22c55e", "#84cc16"];
 
 function PieTooltip({ active, payload }) {
   if (!active || !payload?.length) return null;
@@ -23,6 +22,7 @@ export default function PieChartCard({
   valueKey = "value",
   labelKey = "label",
 }) {
+  const { palette: PIE_COLORS, animate } = useChartTheme();
   const values = items.slice(0, 8).map((item) => ({
     label: item[labelKey] || "Uncategorized",
     value: toNumber(item[valueKey], 0),
@@ -45,6 +45,7 @@ export default function PieChartCard({
                   innerRadius={70}
                   outerRadius={108}
                   paddingAngle={2}
+                  isAnimationActive={animate}
                 >
                   {values.map((entry, index) => (
                     <Cell key={`${entry.label}-${index}`} fill={PIE_COLORS[index % PIE_COLORS.length]} />

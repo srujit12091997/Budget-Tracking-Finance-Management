@@ -123,7 +123,7 @@ export default function TransactionsPage({
     if (!drawerTx || !categoryDraft) return;
     setSavingCategory(true);
     try {
-      await api.patchTransaction(drawerTx.id, userId, { category_name: categoryDraft });
+      await api.patchTransaction(drawerTx.id, { category_name: categoryDraft });
       pushToast({ title: "Transaction updated", message: "Category saved.", variant: "success" });
       await loadTransactions();
       setDrawerTx((prev) => (prev ? { ...prev, category: categoryDraft } : prev));
@@ -303,7 +303,7 @@ export default function TransactionsPage({
                 Save Category
               </Button>
               <Button variant="secondary" onClick={onAskCopilot}>
-                Ask Copilot About This
+                Ask SmartLedger About This
               </Button>
             </div>
           </div>

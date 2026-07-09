@@ -14,18 +14,21 @@ from app.db.schemas import (
     CopilotMessageIn,
 )
 from app.db.session import get_db
+from app.services.auth import get_current_user
 from app.services.chat_orchestrator import generate_copilot_answer
 from app.services.llm_tool_orchestrator import generate_copilot_answer_with_llm, llm_enabled
-from app.services.utils import ensure_user
 
 
 router = APIRouter(prefix="/chat")
 
 
 @router.post("/sessions", response_model=ChatSessionOut)
-def create_session(payload: ChatSessionCreateIn, db: Session = Depends(get_db)) -> ChatSessionOut:
-    ensure_user(db, payload.user_id)
-    row = models.ChatSession(user_id=payload.user_id, title=payload.title or "Expense Copilot")
+def create_session(
+    payload: ChatSessionCreateIn,
+    current_user: models.User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> ChatSessionOut:
+    row = models.ChatSession(user_id=current_user.id, title=payload.title or "Expense Copilot")
     db.add(row)
     db.commit()
     db.refresh(row)
@@ -33,9 +36,14 @@ def create_session(payload: ChatSessionCreateIn, db: Session = Depends(get_db)) 
 
 
 @router.post("/sessions/{session_id}/messages", response_model=CopilotAnswerOut)
-def send_message(session_id: int, payload: CopilotMessageIn, db: Session = Depends(get_db)) -> CopilotAnswerOut:
+def send_message(
+    session_id: int,
+    payload: CopilotMessageIn,
+    current_user: models.User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> CopilotAnswerOut:
     session_row = db.get(models.ChatSession, session_id)
-    if not session_row or session_row.user_id != payload.user_id:
+    if not session_row or session_row.user_id != current_user.id:
         raise HTTPException(status_code=404, detail="Session not found")
 
     db.add(
@@ -61,14 +69,14 @@ def send_message(session_id: int, payload: CopilotMessageIn, db: Session = Depen
     if llm_enabled():
         result = generate_copilot_answer_with_llm(
             db,
-            user_id=payload.user_id,
+            user_id=current_user.id,
             message=payload.message,
             context=context,
         )
     if result is None:
         result = generate_copilot_answer(
             db,
-            user_id=payload.user_id,
+            user_id=current_user.id,
             message=payload.message,
             context=context,
         )
@@ -95,9 +103,13 @@ def send_message(session_id: int, payload: CopilotMessageIn, db: Session = Depen
 
 
 @router.get("/sessions/{session_id}/messages", response_model=ChatMessagesOut)
-def get_messages(session_id: int, user_id: int, db: Session = Depends(get_db)) -> ChatMessagesOut:
+def get_messages(
+    session_id: int,
+    current_user: models.User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> ChatMessagesOut:
     session_row = db.get(models.ChatSession, session_id)
-    if not session_row or session_row.user_id != user_id:
+    if not session_row or session_row.user_id != current_user.id:
         raise HTTPException(status_code=404, detail="Session not found")
 
     rows = db.scalars(

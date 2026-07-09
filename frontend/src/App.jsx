@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { api } from "./api";
 import AppShell from "./components/layout/AppShell";
 import CopilotPage from "./pages/CopilotPage";
 import DashboardPage from "./pages/DashboardPage";
@@ -9,7 +10,7 @@ const NAV_ITEMS = [
   { key: "dashboard", label: "Dashboard", icon: "D" },
   { key: "upload", label: "Upload", icon: "U" },
   { key: "transactions", label: "Transactions", icon: "T" },
-  { key: "copilot", label: "AI Copilot", icon: "AI" },
+  { key: "copilot", label: "SmartLedger", icon: "AI" },
 ];
 
 function defaultStartDate() {
@@ -29,6 +30,23 @@ export default function App() {
   const [refreshSignal, setRefreshSignal] = useState(0);
   const [selectedTransaction, setSelectedTransaction] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [authReady, setAuthReady] = useState(false);
+
+  // Exchange the selected demo workspace for a bearer token. The backend derives
+  // identity from this token, so user_id can no longer be spoofed by the client.
+  useEffect(() => {
+    let cancelled = false;
+    setAuthReady(false);
+    api
+      .authToken(`user${userId}@local.dev`)
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setAuthReady(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
 
   return (
     <AppShell
@@ -51,7 +69,7 @@ export default function App() {
         onToggleSidebar: () => setSidebarOpen((prev) => !prev),
       }}
     >
-      {activePage === "dashboard" ? (
+      {authReady && activePage === "dashboard" ? (
         <DashboardPage
           userId={userId}
           startDate={startDate}
@@ -59,12 +77,13 @@ export default function App() {
           onStartDateChange={setStartDate}
           onEndDateChange={setEndDate}
           refreshSignal={refreshSignal}
+          onRefresh={() => setRefreshSignal((value) => value + 1)}
           onViewTransactions={() => setActivePage("transactions")}
           onSelectTransaction={setSelectedTransaction}
         />
       ) : null}
 
-      {activePage === "upload" ? (
+      {authReady && activePage === "upload" ? (
         <UploadPage
           userId={userId}
           onUploaded={() => {
@@ -74,7 +93,7 @@ export default function App() {
         />
       ) : null}
 
-      {activePage === "transactions" ? (
+      {authReady && activePage === "transactions" ? (
         <TransactionsPage
           userId={userId}
           startDate={startDate}
@@ -88,7 +107,7 @@ export default function App() {
         />
       ) : null}
 
-      {activePage === "copilot" ? (
+      {authReady && activePage === "copilot" ? (
         <CopilotPage
           userId={userId}
           startDate={startDate}
